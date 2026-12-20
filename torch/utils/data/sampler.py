@@ -146,9 +146,14 @@ class RandomSampler(Sampler[int]):
                 f"replacement should be a boolean value, but got replacement={self.replacement}"
             )
 
-        if not isinstance(self.num_samples, int) or self.num_samples <= 0:
+        num_samples = self.num_samples
+        if (
+            not isinstance(num_samples, int)
+            or isinstance(num_samples, bool)
+            or num_samples <= 0
+        ):
             raise ValueError(
-                f"num_samples should be a positive integer value, but got num_samples={self.num_samples}"
+                f"num_samples should be a positive integer value, but got num_samples={num_samples}"
             )
 
     @property

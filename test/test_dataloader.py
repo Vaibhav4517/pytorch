@@ -2246,6 +2246,15 @@ except RuntimeError as e:
         ):
             RandomSampler(self.dataset, replacement=0)
 
+    def test_random_sampler_rejects_boolean_num_samples(self):
+        from torch.utils.data import RandomSampler
+
+        self.assertEqual(len(RandomSampler(self.dataset, num_samples=1)), 1)
+        with self.assertRaisesRegex(
+            ValueError, "num_samples should be a positive integer value"
+        ):
+            RandomSampler(self.dataset, num_samples=True)
+
     def test_random_sampler_len_with_replacement(self):
         from torch.utils.data import RandomSampler
 
